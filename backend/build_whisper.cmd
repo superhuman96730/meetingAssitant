@@ -126,6 +126,7 @@ if exist "whisper.cpp\%MODEL_DIR%\%MODEL_NAME%" (
     
     REM Run the download script
     call download-ggml-model.cmd %MODEL_SHORT_NAME%
+    cd "%CD%"
     if %ERRORLEVEL% neq 0 (
         echo Failed to download model
         goto :eof
@@ -228,7 +229,7 @@ if %ERRORLEVEL% neq 0 (
 echo Waiting for 5 seconds...
 timeout /t 5 /nobreak >nul
 
-copy "whisper.cpp\%MODEL_DIR%\%MODEL_NAME%" "%PACKAGE_NAME%\models\"
+copy "%PACKAGE_NAME%\models\%MODEL_NAME%" "whisper.cpp\%MODEL_DIR%\"
 if %ERRORLEVEL% neq 0 (
     echo Failed to copy model
     goto :eof

@@ -57,8 +57,8 @@ cd backend
 
 # Windows - Install dependencies first, then build
 .\install_dependancies_for_windows.ps1  # Run as Administrator
-build_whisper.cmd small
-start_with_output.ps1
+build_whisper.cmd small # download whisper model and store it in whisper.cpp/models, run in x86 Native Tools Command Prompt for VS Insiders
+start_with_output.ps1 # run in PowerShell : Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 # macOS/Linux
 ./build_whisper.sh small
