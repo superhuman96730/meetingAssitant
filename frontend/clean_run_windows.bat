@@ -2,10 +2,12 @@
 
 echo Cleaning npm dependencies...
 rd /s /q node_modules
-del /f /q package-lock.json
+del /f /q pnpm-lock.yaml
 
 echo Installing npm dependencies...
-pnpm install
+call pnpm install
 
 echo Building the project...
-pnpm run tauri dev
+call pnpm run tauri dev
+
+pause
