@@ -36,11 +36,19 @@ function detectGPU() {
     // Check for NVIDIA GPU
     if (commandExists('nvidia-smi')) {
       const cudaPath = process.env.CUDA_PATH;
-      if (cudaPath || commandExists('nvcc')) {
+      const nvccExists = commandExists('nvcc');
+      const fs = require('fs');
+      const hasCudaLib = cudaPath
+        ? fs.existsSync(path.join(cudaPath, 'lib', 'x64', 'cudart.lib')) || fs.existsSync(path.join(cudaPath, 'lib64', 'cudart.lib'))
+        : false;
+
+      if (nvccExists && hasCudaLib) {
         console.log('🟢 NVIDIA GPU detected with CUDA - using CUDA acceleration');
         return 'cuda';
       } else {
-        console.log('⚠️  NVIDIA GPU detected but CUDA not installed - falling back to CPU');
+        console.log('⚠️  NVIDIA GPU detected but CUDA SDK is not fully configured - falling back to CPU');
+        if (!nvccExists) console.log('   Missing: nvcc in PATH');
+        if (!hasCudaLib) console.log('   Missing: cudart.lib in CUDA_PATH');
         return null;
       }
     }
