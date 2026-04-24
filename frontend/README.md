@@ -114,6 +114,22 @@ You can specify the log level (info, debug, trace):
 ```
 
 ### For Windows:
+If CPU Mode:
+```cmd
+set WHISPER_NO_VULKAN=1
+$env:WHISPER_NO_VULKAN=1
+Install LLVM:
+```cmd
+winget install LLVM.LLVM
+
+Make sure exist libclang.dll:
+Set environment variable:
+LIBCLANG_PATH = C:\Program Files\LLVM\bin
+Open new terminal:
+
+Make sure LIBCLANG_PATH:
+```cmd
+echo $env:LIBCLANG_PATH
 
 Use the provided script to run the app in development mode:
 ```cmd
